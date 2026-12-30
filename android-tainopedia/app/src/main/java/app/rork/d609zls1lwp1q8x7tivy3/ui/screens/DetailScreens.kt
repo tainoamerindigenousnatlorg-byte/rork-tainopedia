@@ -49,9 +49,9 @@ fun TagRow(content: @Composable () -> Unit) {
 fun ContentActions(subject: String) {
     val app = LocalApp.current
     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        LinkRow(null, stringResource(R.string.form_correction), onClick = { app.go("feedback/correction/$subject") })
-        LinkRow(null, stringResource(R.string.form_report), onClick = { app.go("feedback/report/$subject") })
-        LinkRow(null, stringResource(R.string.form_removal), onClick = { app.go("feedback/removal/$subject") })
+        listOf(SubmissionType.CORRECTION, SubmissionType.INACCURATE, SubmissionType.INAPPROPRIATE, SubmissionType.REMOVAL).forEach { type ->
+            LinkRow(null, type.label.text(), onClick = { app.go("feedback/${type.code}/$subject") })
+        }
     }
 }
 

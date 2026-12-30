@@ -296,6 +296,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      intake_mode: { Args: Record<PropertyKey, never>; Returns: string }
       is_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       submit_contribution: { Args: { payload: Json }; Returns: Json }
     }

@@ -17,9 +17,11 @@
 package app.rork.d609zls1lwp1q8x7tivy3
 
 object Config {
-
+    const val EXPO_PUBLIC_SUPABASE_ANON_KEY = ""
+    const val EXPO_PUBLIC_SUPABASE_URL = ""
 
     val allValues: Map<String, String> = mapOf(
-
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY" to EXPO_PUBLIC_SUPABASE_ANON_KEY,
+        "EXPO_PUBLIC_SUPABASE_URL" to EXPO_PUBLIC_SUPABASE_URL,
     )
 }

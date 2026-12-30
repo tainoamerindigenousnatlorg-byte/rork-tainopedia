@@ -99,7 +99,7 @@ fun DirectoryScreen(group: String?) {
         }
         if (results.isEmpty()) item { EmptyState(stringResource(R.string.no_listings), stringResource(R.string.no_results_body), Art.BOHIO, stringResource(R.string.clear_filters), clear) }
         items(results, key = { it.id }) { ListingCard(it) }
-        item { SecondaryButton(stringResource(R.string.suggest_listing)) { app.go("feedback/suggest/general") } }
+        item { SecondaryButton(stringResource(R.string.suggest_listing)) { app.go("feedback/listing/general") } }
     }
     if (showFilters) FilterSheet(base, scope, chosen, { chosen = it }, facets, setFacet, results.size, clear) { showFilters = false }
 }

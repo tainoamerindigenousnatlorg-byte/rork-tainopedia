@@ -464,3 +464,14 @@ Present the proposed designs for review before proceeding with the functional bu
 Preserve these project requirements for subsequent development.
 
 The final result should feel polished, culturally authentic, welcoming, professional, intuitive and worthy of becoming an internationally recognized Arawak Taíno digital resource.
+
+## Decision: future sign-in (29 December 2026)
+
+The owner chose **email and password** for future accounts. It is recorded here and not activated: account registration is switched off in the database.
+
+When accounts are built they need email verification, password recovery, multifactor authentication for administrators, community-specific permissions and platform owner privileges. The database already holds `platform_admins` (which requires a second factor) and `community_permissions`.
+
+## Submissions (Phase 2)
+
+- Fifteen categories share one form. Anyone may submit without an account; every entry starts as Pending Review and nothing is published automatically.
+- Collection has three modes: closed, testing (only entries starting with [TEST]) and open. It stays closed until the owner approves opening it.

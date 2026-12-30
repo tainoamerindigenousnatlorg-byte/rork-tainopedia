@@ -55,7 +55,7 @@ fun HealthcareScreen() {
                 LinkRow(null, provider.name, listOfNotNull(provider.place.text(), provider.services?.text()).joinToString(" · "), { app.go("health/${provider.id}") }, tag = { ProviderTags(provider) })
             }
         }
-        item(key = "suggest") { SecondaryButton(stringResource(R.string.health_suggest)) { app.go("feedback/suggest/${ItemType.HEALTHCARE.name}") } }
+        item(key = "suggest") { SecondaryButton(stringResource(R.string.health_suggest)) { app.go("feedback/healthcare/general") } }
         item(key = "disclaimer") { Notice(stringResource(R.string.health_disclaimer)) }
     }
 }

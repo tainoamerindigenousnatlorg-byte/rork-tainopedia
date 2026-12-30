@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { beforeAll, expect, test } from "bun:test";
 import { createTestDatabase } from "./rls-harness";
 
@@ -16,6 +18,7 @@ beforeAll(async () => {
   db = await createTestDatabase({ auth: "supabase" });
   await db.admin("insert into auth.users (id) values ($1), ($2)", [ADMIN, OTHER]);
   await db.admin("insert into public.platform_admins (user_id, role) values ($1, 'owner')", [ADMIN]);
+  await db.admin("update public.intake_settings set mode = 'closed'");
   expect((await anon(base())).code).toBe("closed");
   await mode("open");
   await db.admin("select public.submit_contribution($1::jsonb)", [JSON.stringify(base())]);
@@ -129,4 +132,17 @@ test("testing mode takes only entries marked [TEST]", async () => {
   expect((await anon(base())).ok).toBe(true);
   expect((await anon({ ...base(), title: "Real one" })).code).toBe("closed");
   await mode("open");
+});
+
+test("the app's form matches the database for every category", async () => {
+  const kotlin = readFileSync(join(import.meta.dir, "../../android-tainopedia/app/src/main/java/app/rork/d609zls1lwp1q8x7tivy3/data/Submissions.kt"), "utf8");
+  const keys = new Map([...kotlin.matchAll(/^    ([A-Z_]+)\("([a-z_]+)", LText\([^\n]*FormSection\./gm)].map((m) => [m[1], m[2]]));
+  const types = kotlin.slice(kotlin.indexOf("enum class SubmissionType"));
+  const app = [...types.matchAll(/"([a-z]+)", LText\([^\n]*?setOf\(([A-Z_, ]+)\)/g)].map((m) => [m[1], m[2].split(", ").map((k) => keys.get(k)).sort()] as const);
+  const rows = await db.admin<{ code: string; required: string[] }>("select code, required from public.submission_categories");
+  expect(Object.fromEntries(app)).toEqual(Object.fromEntries(rows.map((r) => [r.code, [...r.required].sort()])));
+});
+
+test("visitors can ask whether collection is open, and nothing else about it", async () => {
+  await db.as("anon", async (q) => expect((await q<{ m: string }>("select public.intake_mode() m"))[0].m).toMatch(/^(closed|testing|open)$/));
 });

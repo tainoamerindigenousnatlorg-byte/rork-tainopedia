@@ -100,7 +100,7 @@ import app.rork.d609zls1lwp1q8x7tivy3.ui.theme.Brand
 
 /** Standard scrolling page: one readable column that stays centered on wide screens. */
 @Composable
-fun Page(title: String? = null, subtitle: String? = null, showBack: Boolean = false, content: LazyListScope.() -> Unit) {
+fun Page(title: String? = null, subtitle: String? = null, showBack: Boolean = false, onBack: (() -> Unit)? = null, content: LazyListScope.() -> Unit) {
     val app = LocalApp.current
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
@@ -108,7 +108,7 @@ fun Page(title: String? = null, subtitle: String? = null, showBack: Boolean = fa
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            if (showBack) item(key = "page-back") { BackLink(app.back) }
+            if (showBack) item(key = "page-back") { BackLink(onBack ?: app.back) }
             if (title != null) item(key = "page-title") {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge, color = Brand.ForestDeep)

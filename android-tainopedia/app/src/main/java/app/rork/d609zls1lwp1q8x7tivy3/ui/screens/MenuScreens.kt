@@ -38,7 +38,7 @@ fun MenuScreen(id: String) {
         "notifications" -> NotConnected(R.string.notifications, R.string.notifications_body, Art.MUSIC, emptyList())
         "advertise" -> AdvertiseScreen()
         "directions" -> DirectionsScreen()
-        "submit" -> FeedbackScreen("submit", "general")
+        "submit" -> SubmitScreen()
         "language" -> LanguageSettings()
         "help" -> HelpScreen()
         "about" -> AboutScreen()
