@@ -475,9 +475,3 @@ When accounts are built they need email verification, password recovery, multifa
 
 - Fifteen categories share one form. Anyone may submit without an account; every entry starts as Pending Review and nothing is published automatically.
 - Collection has three modes: closed, testing (only entries starting with [TEST]) and open. It stays closed until the owner approves opening it.
-
-## Decision: GitHub (29 December 2026)
-
-The `rork-tainopedia` repository stays **public** and synchronizes automatically. This is intentional.
-
-Public submission collection stays closed until the owner approves opening it, after administrator sign-in and the review dashboard are finished.
